@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Money Manager</title>
+<meta name="description" content="Privacy policy for Money Manager, a local-first personal finance app by Unmet Labs.">
+<style>
+:root { color-scheme: light dark; --fg:#1a1c1a; --bg:#fbfdf9; --muted:#4a5350;
+        --rule:#d7e0d8; --accent:#14624a; --code:#eef3ee; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg:#e2e4e0; --bg:#111412; --muted:#a8b3ae; --rule:#2b322d;
+          --accent:#7fd7b4; --code:#1b201d; }
+}
+* { box-sizing: border-box; }
+body { margin:0; padding:2.5rem 1.25rem 5rem; background:var(--bg); color:var(--fg);
+       font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+main { max-width: 46rem; margin: 0 auto; }
+h1 { font-size:2rem; line-height:1.2; margin:0 0 .5rem; letter-spacing:-.02em; }
+h2 { font-size:1.3rem; margin:2.5rem 0 .75rem; padding-top:1.25rem;
+     border-top:1px solid var(--rule); letter-spacing:-.01em; }
+h3 { font-size:1.05rem; margin:1.75rem 0 .5rem; }
+p, li { color:var(--fg); }
+ul { padding-left:1.25rem; }
+li { margin:.35rem 0; }
+strong { font-weight:650; }
+code { background:var(--code); padding:.12em .35em; border-radius:4px;
+       font-size:.9em; word-break:break-word; }
+a { color:var(--accent); }
+hr { border:0; border-top:1px solid var(--rule); margin:2rem 0; }
+.meta { color:var(--muted); font-size:.95rem; margin:0 0 2rem; }
+.meta strong { color:var(--fg); }
+table { border-collapse:collapse; width:100%; display:block; overflow-x:auto; }
+td, th { border:1px solid var(--rule); padding:.5rem .6rem; text-align:left; }
+</style>
+</head>
+<body>
+<main>
+<h1>Privacy Policy for Money Manager</h1>
+<p><strong>Effective date:</strong> 10 September 2026 <strong>App:</strong> Money Manager (Android package <code>com.unmetlabs.moneymanager</code>) <strong>Developer:</strong> Unmet Labs <strong>Contact:</strong> <code>unmetlabs@gmail.com</code></p>
+<hr>
+<h2>The short version</h2>
+<p>Money Manager is a local-first personal finance app. Everything you enter — accounts, transactions, categories, budgets, goals, debts, reminders — is stored in an <strong>encrypted database on your device</strong>. Unmet Labs does not run any server that receives your data, and we never see it.</p>
+<p>There is no account to create, no login required to use the app, and no analytics, advertising, tracking or crash-reporting software of any kind inside it.</p>
+<p>Your data leaves your device in only three situations, and you trigger all three yourself:</p>
+<p>1. You turn on <strong>Google Drive backup</strong>, which uploads a backup file to a hidden folder in <strong>your own</strong> Google Drive. 2. You use <strong>Export</strong>, which hands a CSV or JSON file to your device's share sheet so you can send or save it wherever you choose. 3. The app looks up an <strong>exchange rate</strong> when you use more than one currency. This sends only a three-letter currency code — never any of your financial data.</p>
+<p>Each of these is explained in full below. Android itself may also include the app's data in your phone's own system backup — that is a setting on your device, described in the "Android's own backup" section.</p>
+<hr>
+<h2>What Money Manager stores on your device</h2>
+<p>All of the following is written to a private SQLite database inside the app's own storage area. That database file is <strong>encrypted at rest</strong> — see the "Security" section below for exactly what that does and does not cover — and other apps cannot read it. It is not transmitted anywhere unless you use one of the three features described in the next section.</p>
+<table>
+<tr><th>What</th><th>Examples of what it contains</th></tr>
+<tr><td><strong>Books (ledgers)</strong></td><td>Names, icons and colours of the separate books you keep</td></tr>
+<tr><td><strong>Accounts</strong></td><td>Account names, type, currency, opening balance, icon, colour, archived state</td></tr>
+<tr><td><strong>Categories</strong></td><td>Category and sub-category names, income/expense type, icons, colours</td></tr>
+<tr><td><strong>Transactions</strong></td><td>Amount, currency, original amount and exchange rate for foreign-currency entries, date and time zone, account, category, transfer destination, your free-text note, an optional "must / need / want" tag, and a link to a receipt image if you attached one</td></tr>
+<tr><td><strong>Budgets</strong></td><td>Budget amounts, currency, period, category, rollover and sub-category settings</td></tr>
+<tr><td><strong>Goals</strong></td><td>Goal names, target and saved amounts, currency, deadline, linked account, icon, colour</td></tr>
+<tr><td><strong>Debts</strong></td><td>Whether you owe or are owed, the counterparty name you typed, amount, currency, note, due date, settled date, linked account</td></tr>
+<tr><td><strong>Reminders</strong></td><td>Reminder title, amount, account, category, recurrence rule, next due date, whether it posts automatically</td></tr>
+<tr><td><strong>Exchange rates</strong></td><td>A cache of currency pairs and rates, so the app works offline</td></tr>
+<tr><td><strong>Settings</strong></td><td>Your primary currency, default account, month and week start day, active book, theme and accent colour, whether balances are hidden, and backup preferences</td></tr>
+</table>
+<p><strong>Receipt images.</strong> If a transaction has a receipt image attached, the image file itself is copied into the app's own private folder on your device (<code>receipts/</code> inside the app's documents directory). The database stores only the file's location. Receipt images are <strong>not</strong> included in Google Drive backups and <strong>not</strong> included in CSV or JSON exports.</p>
+<p><strong>App lock.</strong> If you set a passcode, Money Manager never stores the passcode itself. It stores a salted, one-way PBKDF2-HMAC-SHA256 hash of it, on your device only. That hash and the related lock settings (auto-lock timeout, failed-attempt counters) are deliberately excluded from every backup and export, so they never leave the device. If you enable biometric unlock, the fingerprint or face check is performed entirely by your operating system; Money Manager only receives a yes/no answer and never receives or stores any biometric data.</p>
+<hr>
+<h2>Google Drive backup (optional, off until you set it up)</h2>
+<p>Money Manager can back up your data to your own Google Drive. This is entirely optional — the app is fully functional without it, and without ever signing in to anything.</p>
+<h3>What you sign in with</h3>
+<p>You sign in with Google Sign-In. Money Manager receives your <strong>email address</strong> and your <strong>Google display name</strong>, and shows them on the Backup screen so you can see which account is connected. Unmet Labs does not transmit, store or process this anywhere — there is no server on our side to send it to. Signing out of the app clears the connection.</p>
+<h3>What permission Money Manager asks for, and what it means</h3>
+<p>Money Manager requests exactly <strong>one</strong> Google Drive permission: <code>https://www.googleapis.com/auth/drive.appdata</code>.</p>
+<p>In plain language: this permission lets the app read and write <strong>only its own hidden application-data folder</strong> in your Google Drive. It does <strong>not</strong> let Money Manager see, open, list, download, modify or delete any other file in your Drive — not your documents, not your photos, nothing. The hidden app folder is not shown in the normal Drive interface, and no other app can read it.</p>
+<p>Money Manager requests no other Google permission. It does not access Gmail, Contacts, Calendar, Photos, or any other Google service.</p>
+<h3>What gets uploaded</h3>
+<p>When a backup runs, the app writes a single JSON file named <code>mm-backup-&lt;timestamp&gt;.json</code> into that hidden folder.</p>
+<p><strong>The snapshot contains a copy of everything in the table above</strong>, except the three things listed below. In full, that is your <strong>books (ledgers), accounts, categories, transactions, budgets, goals, debts — including the counterparty names you typed — reminders, cached exchange rates and your app preferences</strong>, together with the app's version number and the time the snapshot was written.</p>
+<p>Three things are always excluded from the snapshot:</p>
+<ul>
+<li><strong>Receipt image files.</strong> The image itself is never uploaded. Only the</li>
+</ul>
+<p>database row's reference to its location on your device is included.</p>
+<ul>
+<li><strong>Your passcode hash and every app-lock setting</strong> — the auto-lock timeout and</li>
+</ul>
+<p>the failed-attempt counters — so they never leave the device.</p>
+<ul>
+<li><strong>Device-local backup bookkeeping</strong>, which includes the email address of the</li>
+</ul>
+<p>Google account you connected.</p>
+<p>The file goes directly from your device to Google's servers over an encrypted (HTTPS) connection. It does not pass through Unmet Labs, and we have no ability to read it. <strong>Before it leaves your device, Money Manager encrypts the backup with a passphrase you choose</strong> — the contents are scrambled with AES-256 using a key derived from your passphrase, so the copy stored in your Drive is unreadable without it. Your passphrase is kept only on your device and is never uploaded. Keep it somewhere safe: because we never receive it, <strong>a backup cannot be recovered if you forget the passphrase</strong> — not even by us. (This passphrase protects your Drive backups; it is separate from your app-lock passcode.)</p>
+<h3>When it runs, and how you control it</h3>
+<ul>
+<li><strong>Back up now</strong> — a manual button on the Backup screen.</li>
+<li><strong>Automatic backup</strong> — a toggle on the same screen. When it is on, and you</li>
+</ul>
+<p>are signed in and have granted the Drive permission, the app makes at most one backup per 24 hours, when you open it. Turning the toggle off stops this.</p>
+<p>Money Manager keeps the <strong>7 most recent</strong> snapshots and automatically deletes older ones.</p>
+<h3>How to remove it</h3>
+<ul>
+<li><strong>Delete individual snapshots</strong> from the list on the Backup screen.</li>
+<li><strong>Sign out</strong> of Google inside the app to stop any further uploads.</li>
+<li><strong>Revoke Money Manager's access entirely</strong> at</li>
+</ul>
+<p><a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
+<ul>
+<li>To remove data already stored in the hidden app folder, delete the snapshots</li>
+</ul>
+<p>in the app before revoking access, or use Google Drive's *Settings → Manage apps* to delete the app's hidden data.</p>
+<h3>Limited Use</h3>
+<p>Money Manager's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. Data obtained through these APIs is used solely to provide the backup and restore feature you asked for. It is never sold, never transferred to third parties except as needed to provide that feature, never used for advertising, and never read by humans.</p>
+<hr>
+<h2>Android's own backup</h2>
+<p>Android includes a system feature called <strong>Backup and restore</strong>, which can copy an app's private data to your Google account so it can be restored when you set up a new device, and a related device-to-device transfer.</p>
+<p><strong>Money Manager switches both of these off.</strong> The app declares <code>android:allowBackup="false"</code> and excludes every storage area from Android 12+ cloud backup and device transfer. Your ledger, your receipt images and your passcode hash are never copied off the device by Android's own backup, on any Android version.</p>
+<p>The consequence is worth knowing: setting up a new phone will <strong>not</strong> bring your Money Manager data across by itself. The deliberate, consented path is the in-app Google Drive backup described above, which you turn on, can inspect, and can delete.</p>
+<hr>
+<h2>Exchange rates</h2>
+<p>When you record amounts in more than one currency, Money Manager needs conversion rates. It first uses rates already cached on your device. Only when a currency pair has never been fetched — or a cached rate is out of date — does it make a request to a public exchange-rate service:</p>
+<ul>
+<li><strong>Where:</strong> <code>https://open.er-api.com</code> (the free, no-API-key endpoint operated</li>
+</ul>
+<p>by ExchangeRate-API)</p>
+<ul>
+<li><strong>What is sent:</strong> a single three-letter currency code, for example</li>
+</ul>
+<p><code>GBP</code>, in the request URL. Nothing else. No API key, no account, no device identifier, no user identifier, and none of your transactions, balances or notes.</p>
+<p>As with any internet request, the operator of that service can see the network address (IP) your device connects from and standard request information such as the time of the request — this is inherent to how the internet works, not something Money Manager sends deliberately. Their handling of that is governed by their own privacy policy.</p>
+<p>The returned rates are cached locally, and the app falls back to cached rates when offline, so this request happens rarely.</p>
+<hr>
+<h2>Reminders and notifications</h2>
+<p>Reminder notifications are generated entirely <strong>on your device</strong>. There is no push server, no remote message, and no account involved. The reminder's title and schedule stay in the local database and are used only to display the notification on your own screen. Nothing about your reminders is transmitted.</p>
+<p>The notification shows the reminder's <strong>title</strong> — the words you typed — and a short prompt to open the app. The amount is not shown on the notification.</p>
+<h3>The "Alarms &amp; reminders" permission</h3>
+<p>Money Manager asks Android for permission to schedule <strong>exact alarms</strong> (<code>SCHEDULE_EXACT_ALARM</code>, shown in Android settings as *Alarms &amp; reminders*). This is a timing permission, not a data permission: it lets the app ask the operating system to wake it at the minute you chose, instead of at some point in the following hour. Bill and payment reminders are only useful before the deadline they are about, so the app asks for it.</p>
+<p>It gives Money Manager no access to any of your information, and nothing is collected, stored or transmitted as a result of it.</p>
+<p>You control it. If you deny it, or turn it off later in *Android Settings → Apps → Money Manager → Alarms &amp; reminders*, reminders keep working — Android just delivers them within roughly an hour of the time you set rather than at it. The app tells you when that is the case rather than letting reminders quietly drift.</p>
+<hr>
+<h2>Export, share and import</h2>
+<ul>
+<li><strong>Export</strong> writes a CSV or JSON copy of your data into the app's own folder</li>
+</ul>
+<p>and then opens your device's standard share sheet. <strong>An export carries exactly the same data as a Google Drive backup</strong> — your books (ledgers), accounts, categories, transactions, budgets, goals, debts (including counterparty names), reminders, cached exchange rates and app preferences — with exactly the same three exclusions: receipt image files, your passcode hash and lock settings, and device-local backup bookkeeping. <strong>Exported CSV and JSON files are not encrypted</strong> (unlike the Google Drive backup, which is encrypted with your passphrase before upload), and the copy Money Manager writes into its own folder stays there after you share it, until the app is uninstalled or its storage is cleared. What happens to the copy you send onward is entirely your choice — if you email it, save it to cloud storage or send it to another app, that destination's privacy practices apply, not ours.</p>
+<ul>
+<li><strong>Import</strong> opens the system file picker so you can choose a JSON backup file.</li>
+</ul>
+<p>Money Manager only reads the single file you select. It cannot browse your storage. Lock and device-local settings inside an imported file are ignored. If the file is an encrypted backup, Money Manager asks for its passphrase before it can be restored.</p>
+<hr>
+<h2>What Money Manager does NOT do</h2>
+<ul>
+<li><strong>No analytics.</strong> There is no analytics or telemetry software in the app. We</li>
+</ul>
+<p>do not know how many people use it, which screens they visit, or what they tap.</p>
+<ul>
+<li><strong>No advertising.</strong> No ads, no ad networks, no advertising identifier.</li>
+<li><strong>No crash reporting.</strong> No crash or error reports are sent anywhere.</li>
+<li><strong>No third-party trackers or SDKs</strong> beyond Google Sign-In and the Google</li>
+</ul>
+<p>Drive API used for the optional backup, and the exchange-rate service described above.</p>
+<ul>
+<li><strong>No sale or sharing of data.</strong> We do not sell, rent, trade or share your</li>
+</ul>
+<p>data with anyone. We do not have your data.</p>
+<ul>
+<li><strong>No profiling or automated decision-making.</strong></li>
+<li><strong>No account or registration</strong> is required to use the app.</li>
+</ul>
+<p>Money Manager requests these device permissions and no others: notifications (to show your reminders), exact alarms and run-at-startup (so reminders fire at the right time and survive a reboot), biometric unlock (only if you enable app lock), and internet access (only for Drive backup and exchange rates). It does <strong>not</strong> request access to your location, contacts, microphone, camera, call logs, SMS, or the files on your device.</p>
+<hr>
+<h2>How long data is kept, and how to delete it</h2>
+<p><strong>On your device.</strong> Your data stays until you delete it. You can delete individual transactions, accounts, budgets, goals, debts and reminders inside the app at any time.</p>
+<p><strong>Deleting everything:</strong></p>
+<p>1. <strong>Uninstall Money Manager.</strong> This removes the app's entire database and all receipt images from your device. Because Money Manager opts out of Android's own backup, there is no system copy of it left in your Google account. Any snapshots you made with the in-app <strong>Google Drive backup</strong> do survive — see "In Google Drive" below. 2. Alternatively, on Android you can use *Settings → Apps → Money Manager → Storage → Clear storage* to erase all app data without uninstalling. 3. The lock screen also offers a <strong>"Forgot passcode? Reset &amp; wipe"</strong> option, which erases your accounts, transactions, categories, reminders, cached rates and settings when you cannot unlock the app. For a guaranteed complete wipe, use option 1 or 2.</p>
+<p><strong>In Google Drive.</strong> Uninstalling the app does <strong>not</strong> delete backups already in your Drive. To remove those, delete each snapshot on the Backup screen before uninstalling, or delete the app's hidden data through Google Drive's *Settings → Manage apps*, and revoke Money Manager's access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
+<p><strong>On our side.</strong> There is nothing to delete. Unmet Labs holds no copy of your data, so there is no server-side record to request, correct or erase. If you contact us for support, we will hold only what you choose to put in your message.</p>
+<hr>
+<h2>Security</h2>
+<ul>
+<li><strong>The database is encrypted on your device.</strong> Money Manager's database file is</li>
+</ul>
+<p>encrypted at rest with AES-256, in the SQLCipher format. The key is a random 256-bit value generated on your device and stored in the operating system's own secret store — the <strong>iOS Keychain</strong> or the <strong>Android Keystore</strong>. It is never derived from your passcode, never leaves your device, and Unmet Labs never has it. If the database file is copied off the phone — by a backup, a forensic tool or a stolen disk image — it cannot be read without that key.</p>
+<ul>
+<li><strong>What that does not cover.</strong> Encryption at rest protects the file, not the</li>
+</ul>
+<p>running app: software running as Money Manager on a rooted or jailbroken device can ask the same secret store for the same key. Receipt image files are stored as ordinary files in the app's private folder and are <strong>not</strong> encrypted by the app.</p>
+<ul>
+<li>Your data is also held in the app's private storage area, which the operating</li>
+</ul>
+<p>system isolates from other apps.</p>
+<ul>
+<li>**The Google Drive backup is encrypted by Money Manager; CSV and local JSON</li>
+</ul>
+<p>exports are not.** Before a backup is uploaded, Money Manager encrypts it on your device with a passphrase you choose (AES-256, with the key derived from your passphrase using PBKDF2-HMAC-SHA256), so the copy in your Drive is unreadable without it. Your passphrase never leaves the device, and a backup cannot be recovered without it. Backups also travel to Google Drive over an encrypted (HTTPS) connection. CSV and JSON files you export yourself are, by contrast, plain, readable files with no encryption of their own.</p>
+<ul>
+<li>You can add an app passcode and biometric lock in Settings. The passcode is</li>
+</ul>
+<p>stored only as a salted PBKDF2-HMAC-SHA256 hash and is never included in any backup or export.</p>
+<ul>
+<li>No security measure is perfect. Files you export and share yourself are</li>
+</ul>
+<p>outside the app's protection, so treat exported CSV and JSON files as you would any other sensitive document.</p>
+<hr>
+<h2>Children's privacy</h2>
+<p>Money Manager is not directed to children under 13 (or the equivalent minimum age in your country). We do not knowingly collect personal information from children. Because the app collects nothing centrally, there is no children's data for us to hold. If you believe a child has used the app in a way that concerns you, the data is on the device and can be removed by uninstalling the app.</p>
+<hr>
+<h2>Changes to this policy</h2>
+<p>If the app's data practices change — for example if a new feature sends data somewhere new — this policy will be updated before that feature ships, and the effective date at the top will change. Significant changes will also be noted in the app's release notes on Google Play. Continuing to use the app after an update means you accept the revised policy.</p>
+<hr>
+<h2>Contact</h2>
+<p>Questions about this policy or about your data:</p>
+<p><strong>Unmet Labs</strong> — <code>unmetlabs@gmail.com</code></p>
+<p>We aim to respond to privacy questions within a reasonable time.</p>
+</main>
+</body>
+</html>
