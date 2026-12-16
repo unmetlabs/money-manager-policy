@@ -50,18 +50,17 @@ td, th { border:1px solid var(--rule); padding:.5rem .6rem; text-align:left; }
 <p>All of the following is written to a private SQLite database inside the app's own storage area. That database file is <strong>encrypted at rest</strong> — see the "Security" section below for exactly what that does and does not cover — and other apps cannot read it. It is not transmitted anywhere unless you use one of the three features described in the next section.</p>
 <table>
 <tr><th>What</th><th>Examples of what it contains</th></tr>
-<tr><td><strong>Books (ledgers)</strong></td><td>Names, icons and colours of the separate books you keep</td></tr>
 <tr><td><strong>Accounts</strong></td><td>Account names, type, currency, opening balance, icon, colour, archived state</td></tr>
 <tr><td><strong>Categories</strong></td><td>Category and sub-category names, income/expense type, icons, colours</td></tr>
-<tr><td><strong>Transactions</strong></td><td>Amount, currency, original amount and exchange rate for foreign-currency entries, date and time zone, account, category, transfer destination, your free-text note, an optional "must / need / want" tag, and a link to a receipt image if you attached one</td></tr>
+<tr><td><strong>Transactions</strong></td><td>Amount, currency, original amount and exchange rate for foreign-currency entries, date and time zone, account, category, transfer destination, your free-text note, an optional "must / need / want" tag, any tags you add, how a record is split between categories if you split it, and a link to a receipt image if you attached one</td></tr>
 <tr><td><strong>Budgets</strong></td><td>Budget amounts, currency, period, category, rollover and sub-category settings</td></tr>
 <tr><td><strong>Goals</strong></td><td>Goal names, target and saved amounts, currency, deadline, linked account, icon, colour</td></tr>
 <tr><td><strong>Debts</strong></td><td>Whether you owe or are owed, the counterparty name you typed, amount, currency, note, due date, settled date, linked account</td></tr>
 <tr><td><strong>Reminders</strong></td><td>Reminder title, amount, account, category, recurrence rule, next due date, whether it posts automatically</td></tr>
 <tr><td><strong>Exchange rates</strong></td><td>A cache of currency pairs and rates, so the app works offline</td></tr>
-<tr><td><strong>Settings</strong></td><td>Your primary currency, default account, month and week start day, active book, theme and accent colour, whether balances are hidden, and backup preferences</td></tr>
+<tr><td><strong>Settings</strong></td><td>Your primary currency, default account, month and week start day, theme and accent colour, whether balances are hidden, and backup preferences</td></tr>
 </table>
-<p><strong>Receipt images.</strong> If a transaction has a receipt image attached, the image file itself is copied into the app's own private folder on your device (<code>receipts/</code> inside the app's documents directory). The database stores only the file's location. Receipt images are <strong>not</strong> included in Google Drive backups and <strong>not</strong> included in CSV or JSON exports.</p>
+<p><strong>Receipt images.</strong> If a transaction has a receipt image attached, the image file itself is copied into the app's own private folder on your device (<code>receipts/</code> inside the app's documents directory) and stored <strong>encrypted</strong>, with a key held in your device's secure storage. The database stores only the file's location. Receipt images are <strong>not</strong> included in Google Drive backups and <strong>not</strong> included in CSV or JSON exports.</p>
 <p><strong>App lock.</strong> If you set a passcode, Money Manager never stores the passcode itself. It stores a salted, one-way PBKDF2-HMAC-SHA256 hash of it, on your device only. That hash and the related lock settings (auto-lock timeout, failed-attempt counters) are deliberately excluded from every backup and export, so they never leave the device. If you enable biometric unlock, the fingerprint or face check is performed entirely by your operating system; Money Manager only receives a yes/no answer and never receives or stores any biometric data.</p>
 <hr>
 <h2>Google Drive backup (optional, off until you set it up)</h2>
@@ -74,7 +73,7 @@ td, th { border:1px solid var(--rule); padding:.5rem .6rem; text-align:left; }
 <p>Money Manager requests no other Google permission. It does not access Gmail, Contacts, Calendar, Photos, or any other Google service.</p>
 <h3>What gets uploaded</h3>
 <p>When a backup runs, the app writes a single JSON file named <code>mm-backup-&lt;timestamp&gt;.json</code> into that hidden folder.</p>
-<p><strong>The snapshot contains a copy of everything in the table above</strong>, except the three things listed below. In full, that is your <strong>books (ledgers), accounts, categories, transactions, budgets, goals, debts — including the counterparty names you typed — reminders, cached exchange rates and your app preferences</strong>, together with the app's version number and the time the snapshot was written.</p>
+<p><strong>The snapshot contains a copy of everything in the table above</strong>, except the three things listed below. In full, that is your <strong>accounts, categories, transactions (with their tags and splits), budgets, goals, debts — including the counterparty names you typed — reminders, cached exchange rates and your app preferences</strong>, together with the app's version number and the time the snapshot was written.</p>
 <p>Three things are always excluded from the snapshot:</p>
 <ul>
 <li><strong>Receipt image files.</strong> The image itself is never uploaded. Only the</li>
@@ -140,7 +139,15 @@ td, th { border:1px solid var(--rule); padding:.5rem .6rem; text-align:left; }
 <ul>
 <li><strong>Export</strong> writes a CSV or JSON copy of your data into the app's own folder</li>
 </ul>
-<p>and then opens your device's standard share sheet. <strong>An export carries exactly the same data as a Google Drive backup</strong> — your books (ledgers), accounts, categories, transactions, budgets, goals, debts (including counterparty names), reminders, cached exchange rates and app preferences — with exactly the same three exclusions: receipt image files, your passcode hash and lock settings, and device-local backup bookkeeping. <strong>Exported CSV and JSON files are not encrypted</strong> (unlike the Google Drive backup, which is encrypted with your passphrase before upload), and the copy Money Manager writes into its own folder stays there after you share it, until the app is uninstalled or its storage is cleared. What happens to the copy you send onward is entirely your choice — if you email it, save it to cloud storage or send it to another app, that destination's privacy practices apply, not ours.</p>
+<p>and then opens your device's standard share sheet. <strong>An export carries exactly the same data as a Google Drive backup</strong> — your accounts, categories, transactions (with their tags and splits), budgets, goals, debts (including counterparty names), reminders, cached exchange rates and app preferences — with exactly the same three exclusions: receipt image files, your passcode hash and lock settings, and device-local backup bookkeeping. <strong>Exported CSV and JSON files are not encrypted</strong> unless you choose <strong>Export an encrypted backup file</strong>, which locks the file with your backup passphrase in the same way as the Google Drive backup. The copy Money Manager writes is kept in the app's temporary cache folder after you share it. It is removed the next time you export, and also when the system clears the cache or the app is uninstalled. What happens to the copy you send onward is entirely your choice — if you email it, save it to cloud storage or send it to another app, that destination's privacy practices apply, not ours.</p>
+<ul>
+<li><strong>A report</strong> can also be exported from the Stats screen as a CSV or PDF file</li>
+</ul>
+<p>covering the period and accounts you chose. It is handed to the same share sheet, is not encrypted, and is yours to send or keep.</p>
+<ul>
+<li><strong>Import from another app</strong> reads a CSV file you choose and adds its rows to</li>
+</ul>
+<p>your records, creating any accounts and categories it names. The file is read on your device and is not sent anywhere.</p>
 <ul>
 <li><strong>Import</strong> opens the system file picker so you can choose a JSON backup file.</li>
 </ul>
@@ -153,10 +160,13 @@ td, th { border:1px solid var(--rule); padding:.5rem .6rem; text-align:left; }
 <p>do not know how many people use it, which screens they visit, or what they tap.</p>
 <ul>
 <li><strong>No advertising.</strong> No ads, no ad networks, no advertising identifier.</li>
-<li><strong>No crash reporting.</strong> No crash or error reports are sent anywhere.</li>
+<li><strong>No automatic crash reporting.</strong> The app never sends a crash or error</li>
+</ul>
+<p>report on its own. When something goes wrong it keeps a short technical note on your device: the time, the app version and the error. The note holds no records, amounts or account names. You can read it and delete it under More → Help &amp; feedback, and it leaves your device only if you choose to share it from there.</p>
+<ul>
 <li><strong>No third-party trackers or SDKs</strong> beyond Google Sign-In and the Google</li>
 </ul>
-<p>Drive API used for the optional backup, and the exchange-rate service described above.</p>
+<p>Drive API used for the optional backup, Google Play's in-app review library, and the exchange-rate service described above. The review library lets Google Play show its own rating prompt inside the app. Money Manager passes it none of your data; the prompt, and anything you submit in it, is handled by Google Play.</p>
 <ul>
 <li><strong>No sale or sharing of data.</strong> We do not sell, rent, trade or share your</li>
 </ul>
@@ -182,7 +192,11 @@ td, th { border:1px solid var(--rule); padding:.5rem .6rem; text-align:left; }
 <ul>
 <li><strong>What that does not cover.</strong> Encryption at rest protects the file, not the</li>
 </ul>
-<p>running app: software running as Money Manager on a rooted or jailbroken device can ask the same secret store for the same key. Receipt image files are stored as ordinary files in the app's private folder and are <strong>not</strong> encrypted by the app.</p>
+<p>running app: software running as Money Manager on a rooted or jailbroken device can ask the same secret store for the same key. Receipt image files are encrypted separately, with a key of their own held in the same secret store, and the same limit applies to them.</p>
+<ul>
+<li><strong>The home-screen widget is the one exception to encryption at rest.</strong> If</li>
+</ul>
+<p>you add the widget, the single "safe to spend" figure it shows, with its currency, is kept in a small unencrypted file inside the app's private storage, because the widget runs outside the part of the app that can open the encrypted database. No account, record or balance is stored there. The operating system keeps that file from other apps; software with root access to the device could read it.</p>
 <ul>
 <li>Your data is also held in the app's private storage area, which the operating</li>
 </ul>
@@ -190,7 +204,7 @@ td, th { border:1px solid var(--rule); padding:.5rem .6rem; text-align:left; }
 <ul>
 <li>**The Google Drive backup is encrypted by Money Manager; CSV and local JSON</li>
 </ul>
-<p>exports are not.** Before a backup is uploaded, Money Manager encrypts it on your device with a passphrase you choose (AES-256, with the key derived from your passphrase using PBKDF2-HMAC-SHA256), so the copy in your Drive is unreadable without it. Your passphrase never leaves the device, and a backup cannot be recovered without it. Backups also travel to Google Drive over an encrypted (HTTPS) connection. CSV and JSON files you export yourself are, by contrast, plain, readable files with no encryption of their own.</p>
+<p>exports are not, unless you choose the encrypted backup file.<strong> Before a backup is uploaded, Money Manager encrypts it on your device with a passphrase you choose (AES-256, with the key derived from your passphrase using PBKDF2-HMAC-SHA256), so the copy in your Drive is unreadable without it. Your passphrase never leaves the device, and a backup cannot be recovered without it. Backups also travel to Google Drive over an encrypted (HTTPS) connection. CSV and JSON files you export yourself are, by contrast, plain, readable files with no encryption of their own. The exception is a file made with </strong>Export an encrypted backup file**, which is encrypted with the same passphrase in the same way.</p>
 <ul>
 <li>You can add an app passcode and biometric lock in Settings. The passcode is</li>
 </ul>
